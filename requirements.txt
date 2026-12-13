@@ -1,0 +1,2 @@
+# Внешних зависимостей нет: проект использует только стандартную
+# библиотеку Python (argparse, json, pathlib, datetime, unittest).
