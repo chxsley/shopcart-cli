@@ -31,34 +31,22 @@
 ## Результат тестов
 
 ```
-test_call_changes_cart_and_history (test_analyzers.TestShoppingCart.test_call_changes_cart_and_history) ... ok
-test_len (test_analyzers.TestShoppingCart.test_len) ... ok
-test_source_list_is_not_changed (test_analyzers.TestShoppingCart.test_source_list_is_not_changed) ... ok
-test_str_of_empty_cart (test_analyzers.TestShoppingCart.test_str_of_empty_cart) ... ok
-test_str_shows_first_three_items (test_analyzers.TestShoppingCart.test_str_shows_first_three_items) ... ok
-test_collect_stats (test_analyzers.TestStats.test_collect_stats) ... ok
-test_collect_stats_empty (test_analyzers.TestStats.test_collect_stats_empty) ... ok
-test_count_calls_counts_each_function_separately (test_decorators.TestDecorators.test_count_calls_counts_each_function_separately) ... ok
-test_log_calls_returns_result_and_keeps_name (test_decorators.TestDecorators.test_log_calls_returns_result_and_keeps_name) ... ok
-test_retry_raises_last_exception (test_decorators.TestDecorators.test_retry_raises_last_exception) ... ok
-test_retry_succeeds_on_third_attempt (test_decorators.TestDecorators.test_retry_succeeds_on_third_attempt) ... ok
-test_retry_wrong_times (test_decorators.TestDecorators.test_retry_wrong_times) ... ok
+test_call_and_history (test_analyzers.TestAnalyzers.test_call_and_history) ... ok
+test_collect_stats (test_analyzers.TestAnalyzers.test_collect_stats) ... ok
+test_str_shows_first_three_items (test_analyzers.TestAnalyzers.test_str_shows_first_three_items) ... ok
+test_count_calls_and_wraps (test_decorators.TestDecorators.test_count_calls_and_wraps) ... ok
+test_log_calls_returns_result (test_decorators.TestDecorators.test_log_calls_returns_result) ... [LOG] Вызов 'multiply' с аргументами (3, 4)
+[LOG] Результат: 12
+ok
+test_retry_succeeds_after_failures (test_decorators.TestDecorators.test_retry_succeeds_after_failures) ... ok
 test_category_filter (test_factories.TestFactories.test_category_filter) ... ok
-test_discount_10_percent (test_factories.TestFactories.test_discount_10_percent) ... ok
-test_discounts_are_independent (test_factories.TestFactories.test_discounts_are_independent) ... ok
-test_empty_input (test_factories.TestFactories.test_empty_input) ... ok
-test_pipeline_applies_operations_left_to_right (test_factories.TestFactories.test_pipeline_applies_operations_left_to_right) ... ok
-test_source_list_is_not_changed (test_factories.TestFactories.test_source_list_is_not_changed) ... ok
-test_tax_20_percent (test_factories.TestFactories.test_tax_20_percent) ... ok
-test_iter_returns_operations_in_order (test_pipeline.TestCheckoutPipeline.test_iter_returns_operations_in_order) ... ok
-test_len (test_pipeline.TestCheckoutPipeline.test_len) ... ok
-test_process_result (test_pipeline.TestCheckoutPipeline.test_process_result) ... ok
-test_quiet_mode_prints_nothing (test_pipeline.TestCheckoutPipeline.test_quiet_mode_prints_nothing) ... ok
-test_source_list_is_not_changed (test_pipeline.TestCheckoutPipeline.test_source_list_is_not_changed) ... ok
-test_verbose_prints_every_step (test_pipeline.TestCheckoutPipeline.test_verbose_prints_every_step) ... ok
+test_discount (test_factories.TestFactories.test_discount) ... ok
+test_pipeline_closure (test_factories.TestFactories.test_pipeline_closure) ... ok
+test_iter_returns_operations (test_pipeline.TestPipeline.test_iter_returns_operations) ... ok
+test_process_order_and_len (test_pipeline.TestPipeline.test_process_order_and_len) ... ok
 
 ----------------------------------------------------------------------
-Ran 25 tests in 0.003s
+Ran 11 tests in 0.002s
 
 OK
 ```

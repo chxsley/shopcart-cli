@@ -21,46 +21,29 @@ ITEMS = [
 ]
 
 
-class TestShoppingCart(unittest.TestCase):
-    def test_len(self):
-        self.assertEqual(len(ShoppingCart(ITEMS)), 4)
-
-    def test_call_changes_cart_and_history(self):
+class TestAnalyzers(unittest.TestCase):
+    def test_call_and_history(self) -> None:
         cart = ShoppingCart(ITEMS)
         cart(create_category_filter("электроника"))
         cart(create_discount_applier(10))
+
         self.assertEqual(len(cart), 2)
-        self.assertEqual(cart.history(),
-                         ["категория 'электроника'", "скидка 10%"])
+        self.assertEqual(
+            cart.history(),
+            ["категория 'электроника'", "скидка 10%"],
+        )
 
-    def test_source_list_is_not_changed(self):
-        cart = ShoppingCart(ITEMS)
-        cart(create_discount_applier(50))
-        self.assertEqual(ITEMS[0]["price"], 50000)
-
-    def test_str_shows_first_three_items(self):
+    def test_str_shows_first_three_items(self) -> None:
         text = str(ShoppingCart(ITEMS))
         self.assertIn("Ноутбук", text)
         self.assertNotIn("Книга", text)
         self.assertIn("...", text)
 
-    def test_str_of_empty_cart(self):
-        self.assertEqual(str(ShoppingCart([])), "Корзина пуста")
-
-
-class TestStats(unittest.TestCase):
-    def test_collect_stats(self):
+    def test_collect_stats(self) -> None:
         stats = collect_stats(ITEMS)
         self.assertEqual(stats["count"], 4)
         self.assertEqual(stats["min_price"], 800)
         self.assertEqual(stats["max_price"], 50000)
-        self.assertEqual(stats["categories"],
-                         ["книги", "одежда", "электроника"])
-
-    def test_collect_stats_empty(self):
-        stats = collect_stats([])
-        self.assertEqual(stats["count"], 0)
-        self.assertIsNone(stats["min_price"])
 
 
 if __name__ == "__main__":

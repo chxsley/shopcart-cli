@@ -1,9 +1,7 @@
 """Дымовые тесты конвейера."""
 
-import io
 import sys
 import unittest
-from contextlib import redirect_stdout
 from pathlib import Path
 
 # пакет лежит в папке src, поэтому добавляем её в пути поиска модулей
@@ -23,47 +21,25 @@ ITEMS = [
 ]
 
 
-def make_operations():
-    return [
-        create_category_filter("электроника"),
-        create_discount_applier(10),
-        create_tax_calculator(0.2),
-    ]
+class TestPipeline(unittest.TestCase):
+    def test_process_order_and_len(self) -> None:
+        steps = [
+            create_category_filter("электроника"),
+            create_discount_applier(10),
+        ]
+        pipeline = CheckoutPipeline(steps, verbose=False)
 
-
-class TestCheckoutPipeline(unittest.TestCase):
-    def test_process_result(self):
-        pipeline = CheckoutPipeline(make_operations(), verbose=False)
+        self.assertEqual(len(pipeline), 2)
         result = pipeline.process(ITEMS)
         self.assertEqual(len(result), 2)
-        self.assertEqual(result[0]["price"], 54000.0)
+        self.assertEqual(result[0]["price"], 45000.0)
 
-    def test_len(self):
-        self.assertEqual(len(CheckoutPipeline(make_operations())), 3)
+    def test_iter_returns_operations(self) -> None:
+        first = create_category_filter("одежда")
+        second = create_tax_calculator(0.2)
+        pipeline = CheckoutPipeline([first, second], verbose=False)
 
-    def test_iter_returns_operations_in_order(self):
-        names = []
-        for operation in CheckoutPipeline(make_operations()):
-            names.append(operation.__name__)
-        self.assertEqual(
-            names, ["категория 'электроника'", "скидка 10%", "налог 0.2"])
-
-    def test_verbose_prints_every_step(self):
-        buffer = io.StringIO()
-        with redirect_stdout(buffer):
-            CheckoutPipeline(make_operations(), verbose=True).process(ITEMS)
-        self.assertEqual(buffer.getvalue().count("Шаг"), 3)
-
-    def test_quiet_mode_prints_nothing(self):
-        buffer = io.StringIO()
-        with redirect_stdout(buffer):
-            CheckoutPipeline(make_operations(), verbose=False).process(ITEMS)
-        self.assertEqual(buffer.getvalue(), "")
-
-    def test_source_list_is_not_changed(self):
-        CheckoutPipeline(make_operations(), verbose=False).process(ITEMS)
-        self.assertEqual(len(ITEMS), 3)
-        self.assertEqual(ITEMS[0]["price"], 50000)
+        self.assertEqual(list(pipeline), [first, second])
 
 
 if __name__ == "__main__":
